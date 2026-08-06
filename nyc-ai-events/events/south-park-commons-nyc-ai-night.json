@@ -1,0 +1,20 @@
+{
+  "event_name": "South Park Commons NYC — AI Builders Night",
+  "organizer": "South Park Commons (NYC)",
+  "date": "2026-09-30",
+  "location": "South Park Commons NYC, Manhattan",
+  "description": "Application-gated evening for people in the pre-idea and early-build stage of AI companies, hosted at the SPC NYC space. Mix of SPC members, founders between companies, and researchers. The room is deliberately small so that conversations go deep, and the organizers select for people who are actively building rather than evaluating.",
+  "application_type": "form",
+  "application_questions": [
+    "What are you working on?",
+    "What's the hardest technical problem you've solved in the last six months? (150 words)",
+    "What would make this night a success for you?",
+    "How did you hear about this?",
+    "LinkedIn or personal site"
+  ],
+  "gated_reason": "Small application-reviewed room built around SPC's member network; organizers select for active builders and cap attendance to keep the conversations deep.",
+  "tags": ["nyc-ai", "founder-dinner", "applied-llm", "hacker-house", "vc", "agents"],
+  "url": "[CONFIRM: event URL]",
+  "verified": false,
+  "notes": "Space is a members' venue, so the age question is worth asking but is less likely to be blocking than a bar."
+}

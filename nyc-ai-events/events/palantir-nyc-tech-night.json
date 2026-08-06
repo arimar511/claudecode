@@ -1,0 +1,14 @@
+{
+  "event_name": "Palantir NYC Tech Night",
+  "organizer": "Palantir Technologies (NYC office)",
+  "date": "2026-10-22",
+  "location": "Palantir NYC office, Manhattan",
+  "description": "Evening technical talks and open bar at Palantir's NYC office, aimed at engineers working on applied AI and data infrastructure. Talks are given by Palantir engineers, and the attendee list is assembled from employee referrals plus a small number of reviewed inbound requests. Badge access to the building means the guest list is fixed in advance.",
+  "application_type": "outreach",
+  "application_questions": [],
+  "gated_reason": "Corporate office with badge-controlled entry and a fixed guest list. Attendance is driven by employee referral; inbound requests are reviewed by whoever is hosting and are usually declined without a concrete technical reason to be there.",
+  "tags": ["palantir", "defense-tech", "enterprise-ai", "ai-infra", "nyc-ai"],
+  "url": "[CONFIRM: event URL or host contact]",
+  "verified": false,
+  "notes": "Corporate security will need a legal name in advance, and an under-18 guest may need a signed waiver. Raise it in the first message."
+}

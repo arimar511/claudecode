@@ -1,0 +1,87 @@
+{
+  "_readme": [
+    "Known contacts and what kinds of rooms they can open. The drafter uses this to tell you",
+    "which door to knock on first — it NEVER writes a contact's name into an application or",
+    "outreach message. Name-dropping is your call to make after they say yes.",
+    "",
+    "Every entry below is a PLACEHOLDER with \"placeholder\": true. Replace them with real",
+    "people. The drafter shows placeholders in the intro-path section clearly marked, and",
+    "refuses to mark a draft send-ready while a matched contact is still a placeholder.",
+    "",
+    "Tag vocabulary (match these against the `tags` field on events):",
+    "  labs:          anthropic, openai, deepmind, frontier-labs",
+    "  companies:     palantir, defense-tech, enterprise-ai, ai-infra, devtools",
+    "  scenes:        nyc-ai, ai-tinkerers, hacker-house, demo-night, founder-dinner",
+    "  capital:       vc, angel, accelerator",
+    "  topics:        ai-safety, alignment, policy, evals, agents, applied-llm",
+    "  ari-specific:  streetwear, ecommerce, creator-economy, tiktok, shopify",
+    "  access:        youth-programs, high-school, education, mentorship"
+  ],
+  "contacts": [
+    {
+      "name": "[PLACEHOLDER] Club advisor / NEST+m faculty sponsor",
+      "placeholder": true,
+      "relationship": "Faculty sponsor of the responsible AI club",
+      "how_we_met": "School",
+      "tags": ["education", "high-school", "youth-programs", "ai-safety", "policy"],
+      "can_intro_to": [
+        "University AI groups and educators who run student programs",
+        "Organizers who need an adult of record before letting a 16-year-old into a room"
+      ],
+      "ask_style": "in person, then follow up by email",
+      "notes": "Best first stop for any event with an age or chaperone question. Can vouch that the club is real."
+    },
+    {
+      "name": "[PLACEHOLDER] AI Tinkerers NYC regular",
+      "placeholder": true,
+      "relationship": "Met at a meetup / mutual on X",
+      "how_we_met": "[CONFIRM: where]",
+      "tags": ["nyc-ai", "ai-tinkerers", "demo-night", "applied-llm", "agents", "devtools"],
+      "can_intro_to": [
+        "AI Tinkerers NYC organizers",
+        "Other NYC builder demo nights"
+      ],
+      "ask_style": "DM",
+      "notes": "Demo nights weight a builder referral heavily. Ask them to reply to your application thread, not to forward a bio."
+    },
+    {
+      "name": "[PLACEHOLDER] Engineer at a frontier lab (NYC)",
+      "placeholder": true,
+      "relationship": "[CONFIRM: how you actually know them — do not stretch this]",
+      "how_we_met": "[CONFIRM: where]",
+      "tags": ["anthropic", "openai", "frontier-labs", "applied-llm", "evals", "ai-safety"],
+      "can_intro_to": [
+        "Lab-adjacent dinners and closed builder meetups",
+        "People who can critique the production Claude API stack"
+      ],
+      "ask_style": "short email with the stack described in three lines",
+      "notes": "Only worth using if the relationship is real. A thin intro to a small room costs more than it buys."
+    },
+    {
+      "name": "[PLACEHOLDER] Founder who bought from Sidestock / collab partner",
+      "placeholder": true,
+      "relationship": "Customer or brand collaborator who works in tech",
+      "how_we_met": "Through the brand",
+      "tags": ["nyc-ai", "vc", "founder-dinner", "ecommerce", "creator-economy", "streetwear"],
+      "can_intro_to": [
+        "NYC founder dinners and startup happy hours",
+        "Operators who care about the commerce side of AI"
+      ],
+      "ask_style": "DM on the brand account, then move to email",
+      "notes": "Underrated path. The brands are the credential here, not the resume."
+    },
+    {
+      "name": "[PLACEHOLDER] Organizer of a youth/high-school builder program",
+      "placeholder": true,
+      "relationship": "Program organizer",
+      "how_we_met": "[CONFIRM: where]",
+      "tags": ["youth-programs", "high-school", "hacker-house", "mentorship", "education"],
+      "can_intro_to": [
+        "Organizers willing to make an under-18 exception",
+        "Other teen builders already inside these rooms"
+      ],
+      "ask_style": "email",
+      "notes": "Most useful for the age-gate conversation, which is usually the real gate."
+    }
+  ]
+}
