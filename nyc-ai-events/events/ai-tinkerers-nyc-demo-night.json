@@ -1,0 +1,20 @@
+{
+  "event_name": "AI Tinkerers NYC — Demo Night",
+  "organizer": "AI Tinkerers NYC (community organizers)",
+  "date": "2026-09-17",
+  "location": "Manhattan, NYC (venue announced to accepted applicants)",
+  "description": "Builders-only demo night. Roughly 120 people, half of whom are shipping LLM products at labs, infra companies, or their own startups. Six live demos, no slides, no pitches. Attendance is capped and every RSVP is reviewed; the organizers explicitly filter for people who have built and shipped something rather than people who are exploring the space.",
+  "application_type": "form",
+  "application_questions": [
+    "What are you building with AI right now? Be specific about the stack. (150 words max)",
+    "Link to something you've shipped.",
+    "What do you want to get out of this specific night? (100 words)",
+    "Would you like to demo? If so, what would you show in 5 minutes?",
+    "Anything else we should know?"
+  ],
+  "gated_reason": "Capped room, application-reviewed. Organizers filter for people actively shipping LLM products; referrals from past attendees carry real weight.",
+  "tags": ["nyc-ai", "ai-tinkerers", "demo-night", "applied-llm", "agents", "devtools"],
+  "url": "[CONFIRM: event URL]",
+  "verified": false,
+  "notes": "Age policy unknown — venue may be a bar. Ask before applying."
+}

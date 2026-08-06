@@ -1,0 +1,14 @@
+{
+  "event_name": "Claude Builders Dinner — NYC",
+  "organizer": "Anthropic developer relations (NYC)",
+  "date": "2026-10-08",
+  "location": "Manhattan, NYC (private venue)",
+  "description": "Small invite-only dinner, roughly 25 seats, for people running the Claude API in production. Format is a round-table on what is actually breaking in production LLM systems, with Anthropic staff in the room. No public sign-up; seats are filled by the host and by referral from previous attendees.",
+  "application_type": "outreach",
+  "application_questions": [],
+  "gated_reason": "Invite-only with no public application. Seats go to people already running Claude in production, sourced by the host and by attendee referral, which means the only path in is a direct message that makes the production use case obvious in the first two lines.",
+  "tags": ["anthropic", "frontier-labs", "applied-llm", "founder-dinner", "nyc-ai", "agents"],
+  "url": "[CONFIRM: how you heard about it / who is hosting]",
+  "verified": false,
+  "notes": "Dinner with alcohol is likely — the age question needs to be raised by you, up front, not discovered at the door."
+}

@@ -1,0 +1,21 @@
+{
+  "event_name": "Cerebral Valley AI Summit — New York",
+  "organizer": "Cerebral Valley",
+  "date": "2026-11-12",
+  "location": "Manhattan, NYC",
+  "description": "Invite-and-application summit for AI founders, researchers, and operators. Attendee list skews heavily toward frontier lab staff, AI infrastructure companies, and the funds backing them. Content is on-record talks plus a much more valuable set of closed-door hallway conversations. Applications are reviewed by the organizers and most are declined.",
+  "application_type": "form",
+  "application_questions": [
+    "Name, role, and company",
+    "In one sentence, what do you do?",
+    "Why do you want to attend? (200 words max)",
+    "What perspective would you bring to the room that isn't already there? (150 words)",
+    "Who else in the AI community can vouch for you?",
+    "Links (site, GitHub, X)"
+  ],
+  "gated_reason": "Curated attendee list built around frontier lab and infrastructure people; the organizers optimize the room composition and decline most inbound applications.",
+  "tags": ["nyc-ai", "frontier-labs", "anthropic", "openai", "ai-infra", "vc", "founder-dinner"],
+  "url": "[CONFIRM: event URL]",
+  "verified": false,
+  "notes": "Ticketed as well as gated — check whether there is a student or scholarship rate before applying."
+}
