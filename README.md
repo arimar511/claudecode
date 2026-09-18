@@ -78,6 +78,26 @@ Open [http://localhost:3000](http://localhost:3000)
 
 All tools: guided fields (no raw prompt box), streaming output, copy & save.
 
+### Study (Flashcards + Tests)
+
+A Quizlet-style study module at `/study`. Paste any number of questions, then drill them
+three ways — and everything reshuffles on every run.
+
+- **Input**: paste in bulk (auto-detects tabs, dashes, colons, commas, `Q:`/`A:` blocks,
+  CSV and JSON), pick delimiters manually, import a `.txt/.csv/.tsv/.json/.md` file, edit
+  rows by hand, or paste raw notes and let Claude generate the cards.
+- **Flashcards**: flip on click or space, smart deck order (shaky cards first), shuffle,
+  starred-only and still-learning filters, term↔definition direction, autoplay, read aloud,
+  keyboard shortcuts (`space` flip, `←/→` move, `1` still learning, `2` got it, `s` star).
+- **Test**: multiple choice, true/false, written, and matching — pick the mix, the question
+  count, the direction, instant feedback on or off. Written answers are fuzzy-matched so
+  typos still count, with an "I was right" override on the review screen. Retake reshuffled
+  or retest only what you missed.
+- **Both**: rounds of flashcards followed immediately by a test on those same cards. Cards
+  you miss go back in the queue and return, reshuffled, in a later round, until the set clears.
+- **Progress**: per-card seen/correct/streak stats, mastery percentage, and test history —
+  stored per user in the browser (`localStorage`), so no database migration is needed.
+
 ### Plans
 - **Personal** — $19/month: Dashboard + all tools
 - **Pro** — $35/month: + Gmail/Calendar integrations
@@ -101,12 +121,15 @@ All tools: guided fields (no raw prompt box), streaming output, copy & save.
   /api/stripe/webhook    → Stripe event handling
   /api/stripe/teams-demo → Teams demo request via email
   /api/workspace/invite  → Team member email invites
+  /api/study/generate    → Notes → flashcards via Claude
   /(auth)/login          → LinkedIn + Google OAuth
   /(auth)/onboarding     → Multi-step onboarding flow
   /(dashboard)/home      → Personalized dashboard home
   /(dashboard)/tools     → Tool library
   /(dashboard)/tools/[tool] → Individual tool pages
   /(dashboard)/assistant → Full-page chat interface
+  /(dashboard)/study     → Study set library
+  /(dashboard)/study/[setId] → Flashcards / Test / Both / card editor
   /(dashboard)/integrations → Integration management
   /(dashboard)/settings  → Profile, billing, AI preferences
   /(dashboard)/admin     → Teams admin panel
@@ -114,11 +137,13 @@ All tools: guided fields (no raw prompt box), streaming output, copy & save.
   /ui          → Button, Card, Input, Modal, Badge, LoadingSpinner
   /tools       → 8 tool form components + ToolOutput
   /dashboard   → Sidebar, MasterChatBar, ToolCard, RecentActivity
+  /study       → StudyLibrary, StudyWorkspace, FlashcardPlayer, TestPlayer, BothMode, SetEditor
 /lib
   /supabase    → Client, server, and query helpers
   /claude      → API wrapper + dynamic system prompt builder
   /stripe      → Client + checkout helpers
   /linkedin    → Profile parser
   /tools       → Tool definitions (name, description, icon, category)
+  /study       → Bulk parser, seeded shuffle, test generator + grader, progress + storage
 /supabase/migrations → Database schema SQL
 ```

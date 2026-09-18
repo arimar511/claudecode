@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  Home, Wrench, MessageSquare, Plug, Settings, Shield, Zap, LogOut, ChevronDown,
+  Home, Wrench, MessageSquare, GraduationCap, Plug, Settings, Shield, Zap, LogOut, ChevronDown,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
@@ -20,6 +20,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/home', icon: <Home className="w-4 h-4" />, label: 'Home' },
   { href: '/tools', icon: <Wrench className="w-4 h-4" />, label: 'My Tools' },
   { href: '/assistant', icon: <MessageSquare className="w-4 h-4" />, label: 'Assistant' },
+  { href: '/study', icon: <GraduationCap className="w-4 h-4" />, label: 'Study' },
   { href: '/integrations', icon: <Plug className="w-4 h-4" />, label: 'Integrations' },
   { href: '/settings', icon: <Settings className="w-4 h-4" />, label: 'Settings' },
   { href: '/admin', icon: <Shield className="w-4 h-4" />, label: 'Admin', adminOnly: true },

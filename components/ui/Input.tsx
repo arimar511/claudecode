@@ -77,11 +77,12 @@ Textarea.displayName = 'Textarea'
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string
   error?: string
+  hint?: string
   options: Array<{ value: string; label: string }>
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, error, options, className = '', ...props }, ref) => {
+  ({ label, error, hint, options, className = '', ...props }, ref) => {
     return (
       <div className="space-y-1.5">
         {label && (
@@ -108,6 +109,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             </option>
           ))}
         </select>
+        {hint && !error && <p className="text-xs text-gray-500">{hint}</p>}
         {error && <p className="text-xs text-red-400">{error}</p>}
       </div>
     )
