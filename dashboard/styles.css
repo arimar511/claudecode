@@ -164,7 +164,7 @@ textarea { resize: vertical; }
 
 .library { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
 .lib {
-  display: flex; gap: 12px; align-items: center; cursor: pointer;
+  display: flex; gap: 12px; align-items: center;
   background: var(--surface2); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
 }
 .lib.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface2)); }
@@ -231,3 +231,22 @@ textarea { resize: vertical; }
 footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 13px; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.ai-pill { font: 600 12px/1 Inter, system-ui, sans-serif; padding: 6px 10px; border-radius: 999px; background: var(--surface2); color: var(--muted); border: 1px solid var(--line); }
+.ai-pill[data-state="on"] { background: #3ddc97; color: #0a0b14; border-color: #3ddc97; }
+.sim.ai { background: #3ddc97; color: #062016; }
+.why { margin: 0; color: #3ddc97; font-size: 14px; grid-column: 1 / -1; }
+.btn.sm { min-height: 32px; padding: 6px 12px; font-size: 13px; }
+.btn:disabled { opacity: .5; cursor: wait; }
+.action:disabled { opacity: .6; cursor: wait; transform: none; }
+.log .row { gap: 8px; }
+.built { display: block; margin-top: 6px; font-size: 13px; color: var(--c); }
+.built.muted { color: var(--muted); }
+.built.busy { animation: pulse 1.2s ease-in-out infinite; }
+.built-actions { display: flex; gap: 14px; margin-top: 4px; }
+.link { font: inherit; font-size: 13px; font-weight: 600; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; min-height: 24px; }
+.tagc { font-style: normal; font-size: 11px; font-weight: 700; color: var(--c); border: 1px solid var(--c); border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+#s-fields { margin: 8px 0 14px; }
+#s-mode { margin: 14px 0 0; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 14px; max-width: calc(100vw - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+@keyframes pulse { 50% { opacity: .45; } }

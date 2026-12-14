@@ -2,7 +2,18 @@
 
 Prototype of a weekly AI operations service for small businesses. Each week you meet a client, log what they're struggling with, and switch on an automation that fixes it. The client gets a dashboard of one click buttons and a running count of hours saved.
 
-**Fictional data only. Button results are prewritten simulations; nothing is sent or connected. Don't enter real client data.**
+**Fictional sample businesses. Nothing is sent to or connected with real accounts. Don't enter real client data.**
+
+## Where the AI runs
+
+On the hosted claude.ai page, the app calls Claude through the page's built in `sample` capability (no API key, the viewer approves AI access on first use):
+
+- **Build**: switching an automation on in the Operator library makes Claude design that automation for this specific business, from its profile and meeting log: custom instructions, the 1 to 3 fields the owner fills in, output format, and minutes saved. "See instructions" shows exactly what it wrote. "Rebuild" redoes it after new meetings.
+- **Diagnose**: "Suggest a fix with AI" reads a struggle and picks the library automation that fits, with an hours estimate.
+- **Custom build**: for a struggle nothing in the library fixes, "Design one with AI" invents a new automation for that business and adds it as a button.
+- **Run**: a client button sends the owner's input plus the built instructions to Claude and streams the result.
+
+Opened locally (`python3 -m http.server`), there is no Claude connection, so the badge says "AI off" and buttons show the prewritten samples from `data.js`, labeled as simulated.
 
 ## Start
 

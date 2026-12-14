@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clickwork demo</title>
-  <meta name="claude:search" content="A dark, colorful prototype dashboard for an AI operations service for small businesses. Clients get one click buttons for chores like staff updates, review replies and invoice reminders, with an hours saved counter. An operator view logs weekly meetings, struggles and which automation fixes each one. All data and results are fictional and simulated.">
+  <meta name="claude:search" content="A dark, colorful prototype dashboard for an AI operations service for small businesses. An operator logs weekly meeting struggles, AI suggests a fix and builds each automation specifically for that business, and the client gets one click buttons that run on Claude, with an hours saved counter. Sample businesses are fictional.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -12,11 +12,11 @@
 </head>
 <body>
   <div class="banner" role="note">
-    <b>Local demo.</b> Fictional data. Buttons show simulated results and nothing is sent. Don't enter real client data.
+    <b>Demo.</b> Fictional businesses. AI writes the results; nothing is sent or connected to real accounts. Don't enter real client data.
   </div>
 
   <header class="top">
-    <div class="brand"><span class="dot"></span>Clickwork</div>
+    <div class="brand"><span class="dot"></span>Clickwork <span id="ai-status" class="ai-pill" data-state="connecting">AI connecting</span></div>
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-client" data-view="client" aria-selected="true">Client dashboard</button>
       <button class="tab" role="tab" id="tab-operator" data-view="operator" aria-selected="false">Operator</button>
@@ -98,11 +98,15 @@
           <label>Hours lost per week <input id="m-hours" type="number" min="0" max="40" step="0.5" value="1" required></label>
           <label>Fix
             <select id="m-recipe"></select></label>
-          <button class="btn primary" type="submit">Log it</button>
+          <div class="row">
+            <button class="btn" type="button" id="m-ai" hidden>Suggest a fix with AI</button>
+            <button class="btn primary" type="submit">Log it</button>
+          </div>
+          <p id="m-why" class="why" hidden></p>
         </form>
         <ul id="meetings" class="log"></ul>
 
-        <h3>Automation library <span class="hint">switch on to add a button to their dashboard</span></h3>
+        <h3>Automation library <span class="hint">switch one on and AI builds it for this business</span></h3>
         <div id="library" class="library"></div>
       </div>
     </section>
@@ -119,20 +123,26 @@
         </div>
         <button class="x" type="button" id="s-close" aria-label="Close">×</button>
       </div>
-      <p class="sim">Simulated result. Prewritten from fictional data. Nothing was sent or connected.</p>
-      <pre id="s-output" class="out"></pre>
-      <details class="used">
-        <summary>Input used</summary>
-        <textarea id="s-input" rows="5"></textarea>
-        <p class="hint">In the real product this comes from their tools automatically. Editing it here doesn't change the simulated result.</p>
-      </details>
-      <div class="row">
-        <button class="btn primary" type="button" id="s-copy">Copy result</button>
-        <button class="btn" type="button" id="s-done">Done</button>
-        <span id="s-status" class="hint" aria-live="polite"></span>
+      <div id="s-form">
+        <p id="s-mode" class="hint"></p>
+        <div id="s-fields" class="form"></div>
+        <div class="row">
+          <button class="btn primary" type="button" id="s-run">Run</button>
+        </div>
+      </div>
+      <div id="s-result" hidden>
+        <p id="s-label" class="sim"></p>
+        <pre id="s-output" class="out" aria-live="polite"></pre>
+        <div class="row">
+          <button class="btn primary" type="button" id="s-copy">Copy result</button>
+          <button class="btn" type="button" id="s-done">Done</button>
+          <span id="s-status" class="hint" aria-live="polite"></span>
+        </div>
       </div>
     </div>
   </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
 
   <!-- Yes/no dialog -->
   <div id="ask" class="overlay" hidden>
@@ -145,7 +155,7 @@
     </div>
   </div>
 
-  <footer>Local demo. No accounts, no AI calls, no tracking. Data stays in this browser.</footer>
+  <footer>Demo. AI runs through Claude when this page is opened on claude.ai; opened locally, buttons show prewritten samples. Data stays in this browser.</footer>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
