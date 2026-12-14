@@ -18,7 +18,31 @@
       return fallback;
     }
   }
-  function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+  function write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+  }
+  function remove(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* storage unavailable */ }
+  }
+
+  // In-page yes/no dialog (the browser's built-in one is blocked in some sandboxes).
+  function ask(message, okLabel) {
+    return new Promise(function (resolve) {
+      var dlg = document.getElementById("ask");
+      var ok = document.getElementById("ask-ok"), cancel = document.getElementById("ask-cancel");
+      document.getElementById("ask-msg").textContent = message;
+      ok.textContent = okLabel || "OK";
+      dlg.hidden = false; ok.focus();
+      function done(v) {
+        dlg.hidden = true;
+        ok.removeEventListener("click", yes); cancel.removeEventListener("click", no);
+        resolve(v);
+      }
+      function yes() { done(true); }
+      function no() { done(false); }
+      ok.addEventListener("click", yes); cancel.addEventListener("click", no);
+    });
+  }
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
   var SAMPLES = window.SAMPLE_CLIENTS || [];
@@ -322,26 +346,32 @@
 
   function onResetProgress() {
     var c = getClient(ui.clientId);
-    if (!confirm("Clear all practice progress for " + c.name + "?")) return;
-    localStorage.removeItem(KEY.progress(c.id));
-    $("save-status").textContent = "Progress cleared";
+    ask("Clear all practice progress for " + c.name + "?", "Clear progress").then(function (yes) {
+      if (!yes) return;
+      remove(KEY.progress(c.id));
+      $("save-status").textContent = "Progress cleared";
+    });
   }
   function onResetContent() {
     var c = getClient(ui.clientId);
-    if (!confirm("Discard your edits to " + c.name + " and restore the sample content? Progress is also cleared.")) return;
-    localStorage.removeItem(KEY.content(c.id));
-    localStorage.removeItem(KEY.progress(c.id));
-    renderClientSelect(); renderTutor();
-    $("save-status").textContent = "Restored sample content";
+    ask("Discard your edits to " + c.name + " and restore the sample content? Progress is also cleared.", "Restore sample").then(function (yes) {
+      if (!yes) return;
+      remove(KEY.content(c.id));
+      remove(KEY.progress(c.id));
+      renderClientSelect(); renderTutor();
+      $("save-status").textContent = "Restored sample content";
+    });
   }
   function onDelete() {
     var c = getClient(ui.clientId);
-    if (!confirm("Delete " + c.name + " and all their progress?")) return;
-    localStorage.removeItem(KEY.content(c.id));
-    localStorage.removeItem(KEY.progress(c.id));
-    write(KEY.customIds, read(KEY.customIds, []).filter(function (x) { return x !== c.id; }));
-    ui.clientId = clientIds()[0]; saveUi();
-    renderClientSelect(); renderTutor();
+    ask("Delete " + c.name + " and all their progress?", "Delete").then(function (yes) {
+      if (!yes) return;
+      remove(KEY.content(c.id));
+      remove(KEY.progress(c.id));
+      write(KEY.customIds, read(KEY.customIds, []).filter(function (x) { return x !== c.id; }));
+      ui.clientId = clientIds()[0]; saveUi();
+      renderClientSelect(); renderTutor();
+    });
   }
 
   // ---------- Wiring ----------
@@ -351,15 +381,25 @@
 
   document.querySelectorAll(".tab").forEach(function (b) {
     b.addEventListener("click", function () {
-      if (ui.view === "tutor" && dirty && !confirm("You have unsaved edits. Leave without saving?")) return;
-      showView(b.getAttribute("data-view"));
+      var view = b.getAttribute("data-view");
+      if (ui.view === "tutor" && view !== "tutor" && dirty) {
+        ask("You have unsaved edits. Leave without saving?", "Leave").then(function (yes) { if (yes) showView(view); });
+        return;
+      }
+      showView(view);
     });
   });
   $("client-select").addEventListener("change", function (e) {
-    if (ui.view === "tutor" && dirty && !confirm("You have unsaved edits. Switch client without saving?")) {
-      e.target.value = ui.clientId; return;
+    var next = e.target.value;
+    function go() { ui.clientId = next; saveUi(); render(); }
+    if (ui.view === "tutor" && dirty) {
+      e.target.value = ui.clientId;
+      ask("You have unsaved edits. Switch client without saving?", "Switch").then(function (yes) {
+        if (yes) { $("client-select").value = next; go(); }
+      });
+      return;
     }
-    ui.clientId = e.target.value; saveUi(); render();
+    go();
   });
   $("copy-btn").addEventListener("click", copyPrompt);
   $("edit-form").addEventListener("submit", onSave);
