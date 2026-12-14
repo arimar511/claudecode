@@ -18,6 +18,11 @@
  */
 window.RECIPES = [
   {
+    id: "sms-waitlist", name: "Text to join waitlist", color: "#3ddc97", icon: "chat", minutes: 90, opensWaitlist: true,
+    blurb: "Guests text your number to get in line. An AI host adds them, quotes the wait, handles changes and texts them when a table opens.",
+    inputLabel: "", demoInput: "", demoOutput: ""
+  },
+  {
     id: "staff-update", name: "Send weekly staff update", color: "#ff6b5b", icon: "megaphone", minutes: 45,
     blurb: "Turns the week's scribbled notes into a clean update for the team chat.",
     inputLabel: "This week's notes",
@@ -78,7 +83,7 @@ window.RECIPES = [
 window.CLIENTS = [
   {
     id: "rosas-taqueria", name: "Rosa's Taqueria", business: "Restaurant, 14 staff", neighborhood: "East Village", color: "#ff6b5b",
-    enabled: ["staff-update", "review-replies", "supply-order"],
+    enabled: ["sms-waitlist", "staff-update", "review-replies", "supply-order"],
     overrides: {
       "staff-update": {
         demoInput: "carlos out thurs+fri, Luis covering grill??\nnew tortilla supplier, delivery sat not fri\nbus tubs by back door again (fire exit)\nDani got 2 great yelp mentions\nstaff meal moved to 3:30",
@@ -100,7 +105,7 @@ window.CLIENTS = [
   },
   {
     id: "sharp-line-barbershop", name: "Sharp Line Barbershop", business: "Barbershop, 4 chairs", neighborhood: "Harlem", color: "#ffc145",
-    enabled: ["reminders", "price-update"],
+    enabled: ["sms-waitlist", "reminders", "price-update"],
     overrides: {
       "reminders": {
         demoInput: "9:30 Marcus T, Fade\n11:00 Andre P, Cut and Beard\n2:15 Kids cut (Jaylen, mom Tasha)",
@@ -114,7 +119,8 @@ window.CLIENTS = [
     meetings: [
       { daysAgo: 10, struggle: "No shows on Saturdays. Owner texts every client by hand the night before.", hoursPerWeek: 2, recipeId: "reminders" },
       { daysAgo: 3, struggle: "Raised prices but the wall, Google, and booking app all say different things.", hoursPerWeek: 0.5, recipeId: "price-update" },
-      { daysAgo: 3, struggle: "Saturday walk in line gets chaotic; people leave before they're seen.", hoursPerWeek: 2, recipeId: "" }
+      { daysAgo: 3, struggle: "Saturday walk in line gets chaotic; people leave before they're seen.", hoursPerWeek: 2, recipeId: "sms-waitlist" },
+      { daysAgo: 1, struggle: "Owner wants a monthly loyalty text but never gets to it.", hoursPerWeek: 1, recipeId: "" }
     ],
     seedRuns: [
       { recipeId: "reminders", daysAgo: 6 }, { recipeId: "reminders", daysAgo: 5 },
@@ -144,4 +150,11 @@ window.CLIENTS = [
       { recipeId: "meeting-actions", daysAgo: 0 }
     ]
   }
+];
+
+// Sample guests already waiting when a client's live waitlist first opens (fictional numbers).
+window.WAITLIST_SEED = [
+  { name: "Maya", size: 2, phone: "(212) 555-0142", minutesAgo: 26, notes: "", firstText: "hi! 2 people, Maya" },
+  { name: "Jordan", size: 5, phone: "(212) 555-0177", minutesAgo: 17, notes: "stroller", firstText: "Party of 5 please, we have a stroller. Jordan" },
+  { name: "Li", size: 3, phone: "(212) 555-0163", minutesAgo: 6, notes: "", firstText: "3 for Li" }
 ];

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clickwork demo</title>
-  <meta name="claude:search" content="A dark, colorful prototype dashboard for an AI operations service for small businesses. An operator logs weekly meeting struggles, AI suggests a fix and builds each automation specifically for that business, and the client gets one click buttons that run on Claude, with an hours saved counter. Sample businesses are fictional.">
+  <meta name="claude:search" content="A dark, colorful prototype dashboard for an AI operations service for small businesses. It includes an AI text message waitlist where an AI host adds guests, quotes waits and picks who gets each open table, plus one click automations that Claude builds for each business from weekly meeting notes. Sample businesses are fictional.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -19,17 +19,19 @@
     <div class="brand"><span class="dot"></span>Clickwork <span id="ai-status" class="ai-pill" data-state="connecting">AI connecting</span></div>
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-client" data-view="client" aria-selected="true">Client dashboard</button>
+      <button class="tab" role="tab" id="tab-waitlist" data-view="waitlist" aria-selected="false">Waitlist</button>
       <button class="tab" role="tab" id="tab-operator" data-view="operator" aria-selected="false">Operator</button>
     </nav>
   </header>
 
   <main>
     <!-- CLIENT DASHBOARD -->
+    <div class="picker" id="picker">
+      <label for="client-select">Viewing as</label>
+      <select id="client-select"></select>
+    </div>
+
     <section id="view-client" class="view">
-      <div class="picker">
-        <label for="client-select">Viewing as</label>
-        <select id="client-select"></select>
-      </div>
 
       <div class="hero" id="hero">
         <div class="hero-main">
@@ -54,6 +56,62 @@
 
       <h2 class="section">Recent activity</h2>
       <ul id="activity" class="feed"></ul>
+    </section>
+
+    <!-- AI TEXT WAITLIST -->
+    <section id="view-waitlist" class="view" hidden>
+      <div class="wl-hero">
+        <div>
+          <p class="where" id="w-where"></p>
+          <h1 id="w-title"></h1>
+          <p class="sub">Guests text your number. The AI host adds them, quotes the wait, handles changes, and picks and texts the right party when a table opens.</p>
+        </div>
+        <div class="wl-stats">
+          <div><span id="w-waiting"></span><small>waiting</small></div>
+          <div><span id="w-est"></span><small>min wait now</small></div>
+          <div><span id="w-notified"></span><small>texted, on the way</small></div>
+        </div>
+      </div>
+      <p id="w-aioff" class="aioff" hidden>AI is off in this view. Open the page on claude.ai for the live AI host.</p>
+
+      <div class="wl-grid">
+        <div class="phone" aria-label="Guest phone">
+          <div class="phone-top">
+            <label for="g-select">Texting as</label>
+            <select id="g-select"></select>
+            <button type="button" class="btn sm" id="g-new">New guest</button>
+          </div>
+          <ol id="g-thread" class="thread" aria-live="polite"></ol>
+          <div id="g-chips" class="chips"></div>
+          <form id="g-form" class="g-form">
+            <input id="g-input" maxlength="300" placeholder="Text message" autocomplete="off" aria-label="Text message">
+            <button class="btn primary" id="g-send" type="submit">Send</button>
+          </form>
+          <p class="hint center">This phone stands in for a real number. Fictional guests only.</p>
+        </div>
+
+        <div class="board">
+          <form id="t-form" class="panel table-open">
+            <h3>A table just opened</h3>
+            <div class="row">
+              <label class="seats">Seats <input id="t-seats" type="number" min="1" max="20" value="4"></label>
+              <button class="btn primary" type="submit" id="t-go">Let AI pick and text the party</button>
+            </div>
+            <p id="t-why" class="why" hidden></p>
+          </form>
+
+          <h3 class="section sm">Live waitlist <span class="hint">run by the AI host</span></h3>
+          <ol id="w-list" class="wl"></ol>
+
+          <h3 class="section sm">What the AI did</h3>
+          <ul id="w-log" class="feed"></ul>
+
+          <div class="row wl-settings">
+            <label class="seats">Minutes per party <input id="w-turn" type="number" min="1" max="120"></label>
+            <button type="button" class="btn ghost" id="w-reset">Reset waitlist</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- OPERATOR -->
@@ -159,5 +217,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="waitlist.js"></script>
 </body>
 </html>

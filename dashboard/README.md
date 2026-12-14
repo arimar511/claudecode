@@ -4,6 +4,10 @@ Prototype of a weekly AI operations service for small businesses. Each week you 
 
 **Fictional sample businesses. Nothing is sent to or connected with real accounts. Don't enter real client data.**
 
+## AI text waitlist (Waitlist tab)
+
+Guests text the business to get in line, and an AI host runs the list with real tools on the page: it adds parties, quotes waits from the live list, handles "running late", party changes and cancellations, and answers questions. When a table opens, enter the seats and the AI picks the right party (fit, wait time, lateness, notes like strollers) and texts them. The on screen phone stands in for a real number; wiring a real one needs an SMS carrier and a small always on server (see the conversation notes). Waitlists are saved per client under `clickwork.v1.waitlist.<client id>`. Sample guests are in `WAITLIST_SEED` in `data.js`.
+
 ## Where the AI runs
 
 On the hosted claude.ai page, the app calls Claude through the page's built in `sample` capability (no API key, the viewer approves AI access on first use):
