@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clickwork demo</title>
+  <meta name="claude:search" content="A dark, colorful prototype dashboard for an AI operations service for small businesses. Clients get one click buttons for chores like staff updates, review replies and invoice reminders, with an hours saved counter. An operator view logs weekly meetings, struggles and which automation fixes each one. All data and results are fictional and simulated.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="banner" role="note">
+    <b>Local demo.</b> Fictional data. Buttons show simulated results and nothing is sent. Don't enter real client data.
+  </div>
+
+  <header class="top">
+    <div class="brand"><span class="dot"></span>Clickwork</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-client" data-view="client" aria-selected="true">Client dashboard</button>
+      <button class="tab" role="tab" id="tab-operator" data-view="operator" aria-selected="false">Operator</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CLIENT DASHBOARD -->
+    <section id="view-client" class="view">
+      <div class="picker">
+        <label for="client-select">Viewing as</label>
+        <select id="client-select"></select>
+      </div>
+
+      <div class="hero" id="hero">
+        <div class="hero-main">
+          <p class="where" id="c-where"></p>
+          <h1 id="c-name"></h1>
+          <p class="sub">Your automations. One click each.</p>
+        </div>
+        <div class="saved">
+          <span class="big" id="c-hours"></span>
+          <span class="label">hours saved in the last 30 days</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span id="c-runs"></span><small>runs in 30 days</small></div>
+        <div class="stat"><span id="c-active"></span><small>automations on</small></div>
+        <div class="stat"><span id="c-week"></span><small>hours back per week</small></div>
+      </div>
+
+      <h2 class="section">Run an automation</h2>
+      <div id="actions" class="actions-grid"></div>
+
+      <h2 class="section">Recent activity</h2>
+      <ul id="activity" class="feed"></ul>
+    </section>
+
+    <!-- OPERATOR -->
+    <section id="view-operator" class="view" hidden>
+      <div class="stats">
+        <div class="stat"><span id="o-hours"></span><small>hours saved, all clients, 30 days</small></div>
+        <div class="stat"><span id="o-auto"></span><small>automations running</small></div>
+        <div class="stat warn"><span id="o-open"></span><small>struggles needing a custom build</small></div>
+      </div>
+
+      <h2 class="section">Clients</h2>
+      <div id="client-cards" class="cards"></div>
+
+      <details class="panel add">
+        <summary>Add a client</summary>
+        <form id="add-form" class="form">
+          <label>Business name <input id="add-name" required maxlength="60" placeholder="Fictional Flower Co."></label>
+          <label>Type and size <input id="add-business" maxlength="60" placeholder="Florist, 3 staff"></label>
+          <label>Neighborhood <input id="add-hood" maxlength="40" placeholder="Chelsea"></label>
+          <button class="btn primary" type="submit">Add client</button>
+        </form>
+      </details>
+
+      <div id="detail" class="panel detail">
+        <div class="detail-head">
+          <div>
+            <p class="where" id="d-where"></p>
+            <h2 id="d-name"></h2>
+          </div>
+          <div class="row">
+            <button class="btn" type="button" id="open-dash">Open their dashboard</button>
+            <button class="btn ghost" type="button" id="reset-client">Reset client</button>
+            <button class="btn ghost danger" type="button" id="delete-client">Delete client</button>
+          </div>
+        </div>
+
+        <h3>Weekly meeting log</h3>
+        <form id="meet-form" class="form meet">
+          <label>Date <input id="m-date" type="date" required></label>
+          <label class="wide">What are they struggling with?
+            <textarea id="m-struggle" rows="2" required maxlength="240" placeholder="Owner rewrites the same supplier email every Monday."></textarea></label>
+          <label>Hours lost per week <input id="m-hours" type="number" min="0" max="40" step="0.5" value="1" required></label>
+          <label>Fix
+            <select id="m-recipe"></select></label>
+          <button class="btn primary" type="submit">Log it</button>
+        </form>
+        <ul id="meetings" class="log"></ul>
+
+        <h3>Automation library <span class="hint">switch on to add a button to their dashboard</span></h3>
+        <div id="library" class="library"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Result sheet -->
+  <div id="sheet" class="overlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title">
+      <div class="sheet-head">
+        <span class="icon" id="s-icon"></span>
+        <div>
+          <h2 id="s-title"></h2>
+          <p class="sub" id="s-saved"></p>
+        </div>
+        <button class="x" type="button" id="s-close" aria-label="Close">×</button>
+      </div>
+      <p class="sim">Simulated result. Prewritten from fictional data. Nothing was sent or connected.</p>
+      <pre id="s-output" class="out"></pre>
+      <details class="used">
+        <summary>Input used</summary>
+        <textarea id="s-input" rows="5"></textarea>
+        <p class="hint">In the real product this comes from their tools automatically. Editing it here doesn't change the simulated result.</p>
+      </details>
+      <div class="row">
+        <button class="btn primary" type="button" id="s-copy">Copy result</button>
+        <button class="btn" type="button" id="s-done">Done</button>
+        <span id="s-status" class="hint" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yes/no dialog -->
+  <div id="ask" class="overlay" hidden>
+    <div class="sheet small" role="dialog" aria-modal="true" aria-labelledby="ask-msg">
+      <p id="ask-msg"></p>
+      <div class="row">
+        <button class="btn primary" type="button" id="ask-ok">OK</button>
+        <button class="btn" type="button" id="ask-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Local demo. No accounts, no AI calls, no tracking. Data stays in this browser.</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
